@@ -1,0 +1,903 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
+
+/* =====================
+   RESET & BASE
+===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Lato", sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    /* max-width: 1440px; */
+    margin: auto;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+
+/* =====================
+   HERO SECTION
+===================== */
+.herosection {
+    padding: 0 100px;
+    width: 100%;
+    position: relative;
+    background-image: url("images/bg.jpg");
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+    color: white;
+    padding-bottom: 120px;
+    min-height: 100vh;
+}
+
+.lineargredient {
+    background: linear-gradient(to right,
+            rgba(213, 32, 71, 0.7),
+            rgba(238, 61, 27, 0.7));
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+/* NAV */
+nav {
+    z-index: 3;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-top: 60px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.logo p {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.logo img {
+    width: 36px;
+    height: auto;
+}
+
+.nav_links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav_links a {
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: opacity 0.2s;
+}
+
+.nav_links a:hover {
+    opacity: 0.75;
+}
+
+.language {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.language img {
+    width: 30px;
+    height: auto;
+}
+
+.language button {
+    height: 40px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 1);
+    background-color: transparent;
+    color: #fff;
+    padding: 0 24px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.language button:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* HAMBURGER */
+.mobile_menu {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    z-index: 10;
+}
+
+.mobile_menu span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+    transform-origin: center;
+}
+
+/* Animate to X when active */
+.mobile_menu.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+.mobile_menu.active span:nth-child(2) {
+    opacity: 0;
+}
+.mobile_menu.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* MOBILE DRAWER */
+.mobile_drawer {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(213, 32, 71, 0.97);
+    padding: 90px 40px 40px;
+    z-index: 5;
+    gap: 24px;
+    transform: translateY(-100%);
+    transition: transform 0.35s ease;
+}
+
+.mobile_drawer.open {
+    transform: translateY(0);
+}
+
+.mobile_drawer a {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 12px;
+}
+
+.drawer_login {
+    margin-top: 8px;
+    height: 44px;
+    border-radius: 6px;
+    border: 1px solid #fff;
+    background: transparent;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+/* HERO CONTENT */
+.hero_content {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 160px;
+    text-align: center;
+}
+
+.hero_content h1 {
+    font-weight: 700;
+    font-size: 72px;
+    line-height: 1.1;
+}
+
+.hero_content p {
+    padding: 39px 0;
+    font-size: 24px;
+    line-height: 1.6;
+}
+
+.hero_content button {
+    height: 50px;
+    font-weight: 600;
+    font-size: 16px;
+    background-color: white;
+    color: rgba(237, 76, 92, 1);
+    border-radius: 6px;
+    border: none;
+    padding: 0 32px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.hero_content button:hover {
+    opacity: 0.9;
+}
+
+/* =====================
+   PAGE 02 – MANAGEMENT SOFTWARE
+===================== */
+.managementsoftware {
+    padding: 114px 142px;
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    justify-content: space-around;
+}
+
+.mscontent {
+    flex: 1;
+    min-width: 0;
+}
+
+.mscontent a {
+    color: red;
+    font-weight: 600;
+}
+
+.mscontent h2 {
+    font-size: 36px;
+    line-height: 1.3;
+}
+
+.mscontent_detail {
+    padding: 50px 0;
+    font-size: 14px;
+    text-align: justify;
+    line-height: 1.7;
+}
+
+.meetingvideo {
+    flex: 1;
+    min-width: 0;
+}
+
+.meetingvideo img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* =====================
+   PAGE 03 – FEATURES
+===================== */
+.features {
+    padding: 80px 100px 200px;
+    text-align: center;
+    background-color: hsla(0, 16%, 96%, 0.938);
+    width: 100%;
+}
+
+.features__title {
+    font-size: 36px;
+    margin-bottom: 60px;
+}
+
+.features__cards {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.card {
+    position: relative;
+    width: 300px;
+    flex: 1;
+    min-width: 260px;
+    max-width: 340px;
+    padding-bottom: 160px;
+}
+
+.card__image {
+    position: relative;
+    z-index: 1;
+}
+
+.card__image img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.card__content {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    width: 90%;
+    margin: 0 auto;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    position: absolute;
+    z-index: 2;
+    top: 160px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 30px);
+}
+
+.card__content h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+.card__content p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.card__content a {
+    color: #ff2e2e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =====================
+   PAGE 04 – TECHNOLOGY
+===================== */
+.Tecnology {
+    width: 100%;
+    padding-bottom: 60px;
+}
+
+.Technology__title {
+    text-align: center;
+    padding-top: 63px;
+    font-size: 36px;
+}
+
+.Tecnology_symbols {
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 52px 60px 60px;
+}
+
+.symbol01,
+.symbol02,
+.symbol03,
+.symbol04 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 140px;
+    flex: 1;
+    max-width: 180px;
+}
+
+.symbol__image {
+    text-align: center;
+}
+
+.symbol__image img {
+    margin: 0 auto;
+}
+
+.tech-container {
+    text-align: center;
+    margin-top: -10px;
+    position: relative;
+    bottom: 20px;
+}
+
+.cloud-storage-title,
+.secure-shield-title,
+.pdf-logo-title,
+.csv-logo-title {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 15px;
+}
+
+.cloud-storage {
+    text-align: center;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+    margin-top: 6px;
+}
+
+.cloud_storage_img,
+.secure_shield_img,
+.pdf_logo_img,
+.csv_logo_img {
+    padding-top: 10px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+}
+
+/* =====================
+   PAGE 05 – STAY FOCUSED
+===================== */
+.Stay-Focused {
+    padding: 100px 150px;
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    justify-content: space-between;
+    background-color: rgba(237, 76, 92, 1);
+    color: #fff;
+    width: 100%;
+}
+
+.smcontent {
+    flex: 1;
+    min-width: 0;
+}
+
+.smcontent h2 {
+    font-size: 36px;
+    line-height: 1.3;
+}
+
+.smcontent_detail {
+    padding: 40px 0 0;
+    font-size: 14px;
+    text-align: justify;
+    line-height: 1.7;
+}
+
+.ameninhotel {
+    flex-shrink: 0;
+}
+
+.ameninhotel img {
+    max-width: 460px;
+    width: 100%;
+    border-radius: 8px;
+}
+
+/* =====================
+   PAGE 06 – CONTACT
+===================== */
+.contact-section-container {
+    display: flex;
+    gap: 40px;
+    padding: 80px 60px;
+    width: 100%;
+    align-items: flex-start;
+}
+
+.contact-header {
+    flex: 1;
+    padding-top: 40px;
+}
+
+.contact-header h2 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.contact-header p {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.contact-form-wrapper {
+    flex: 2;
+    min-width: 0;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 40px 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.contact-form input,
+.contact-form select {
+    width: 100%;
+    padding: 16px 18px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fff;
+    transition: border-color 0.3s;
+}
+
+.contact-form input::placeholder {
+    color: #999;
+}
+
+.contact-form input:focus,
+.contact-form select:focus {
+    outline: none;
+    border-color: #D52047;
+}
+
+.select-wrapper {
+    position: relative;
+}
+
+.contact-form select {
+    appearance: none;
+    cursor: pointer;
+    color: #666;
+}
+
+.btn-submit {
+    background: rgba(237, 76, 92, 1);
+    color: #fff;
+    border: none;
+    padding: 18px 40px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s;
+    width: 100%;
+}
+
+.btn-submit:hover {
+    background: #EE3D1B;
+}
+
+/* =====================
+   PAGE 07 – FOOTER
+===================== */
+.footer {
+    width: 100%;
+    background-color: white;
+    padding: 85px 120px 60px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+}
+
+.footer-col h4 {
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 24px;
+}
+
+.footer-col p {
+    font-size: 14px;
+    color: #4B5563;
+    font-weight: 600;
+    line-height: 1.7;
+}
+
+.footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0;
+}
+
+.footer-col a {
+    font-size: 14px;
+    color: #4B5563;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-col a:hover {
+    color: red;
+}
+
+.social-icons {
+    margin-top: 16px;
+}
+
+.social-img img {
+    height: 20px;
+    width: auto;
+}
+
+.support-logos {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.support-logos img {
+    opacity: 0.8;
+    height: 24px;
+    width: auto;
+}
+
+.copyright {
+    display: flex;
+    justify-content: center;
+    padding: 24px 0 32px;
+    font-size: 13px;
+    color: #6B7280;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* =====================
+   RESPONSIVE – TABLET (≤1024px)
+===================== */
+@media (max-width: 1024px) {
+    .herosection {
+        padding: 0 60px 100px;
+    }
+
+    .managementsoftware {
+        padding: 80px 60px;
+        gap: 50px;
+    }
+
+    .features {
+        padding: 60px 60px 200px;
+    }
+
+    .Stay-Focused {
+        padding: 80px 60px;
+        gap: 50px;
+    }
+
+    .footer {
+        padding: 60px 60px 40px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-section-container {
+        padding: 60px 40px;
+    }
+
+    .nav_links {
+        gap: 20px;
+    }
+
+    .nav_links a {
+        font-size: 12px;
+    }
+}
+
+/* =====================
+   RESPONSIVE – MOBILE (≤768px)
+===================== */
+@media (max-width: 768px) {
+
+    /* NAV */
+    .nav_links,
+    .language {
+        display: none;
+    }
+
+    .mobile_menu {
+        display: flex;
+    }
+
+    .mobile_drawer {
+        display: flex;
+    }
+
+    nav {
+        padding-top: 32px;
+    }
+
+    .herosection {
+        padding: 0 24px 80px;
+        min-height: 100svh;
+    }
+
+    .hero_content {
+        margin-top: 60px;
+    }
+
+    .hero_content h1 {
+        font-size: 40px;
+    }
+
+    .hero_content p {
+        font-size: 18px;
+        padding: 28px 0;
+    }
+
+    .hero_content p br {
+        display: none;
+    }
+
+    /* PAGE 02 */
+    .managementsoftware {
+        flex-direction: column;
+        padding: 60px 24px;
+        gap: 40px;
+        text-align: center;
+    }
+
+    .mscontent_detail {
+        padding: 24px 0;
+        text-align: left;
+    }
+
+    .mscontent h2 {
+        font-size: 26px;
+    }
+
+    .meetingvideo img {
+        width: 100%;
+    }
+
+    /* PAGE 03 */
+    .features {
+        padding: 60px 24px 220px;
+    }
+
+    .features__cards {
+        gap: 60px;
+    }
+
+    .card {
+        min-width: 280px;
+        max-width: 100%;
+        width: 100%;
+        flex: none;
+    }
+
+    .card__content {
+        width: calc(100% - 20px);
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    /* PAGE 04 */
+    .Tecnology_symbols {
+        gap: 48px;
+        padding: 40px 24px 60px;
+        justify-content: center;
+    }
+
+    .symbol01,
+    .symbol02,
+    .symbol03,
+    .symbol04 {
+        max-width: 140px;
+    }
+
+    /* PAGE 05 */
+    .Stay-Focused {
+        flex-direction: column-reverse;
+        padding: 60px 24px;
+        gap: 40px;
+        text-align: center;
+    }
+
+    .smcontent h2 {
+        font-size: 28px;
+    }
+
+    .smcontent_detail {
+        padding: 24px 0 0;
+        text-align: left;
+    }
+
+    .ameninhotel img {
+        max-width: 100%;
+    }
+
+    /* PAGE 06 */
+    .contact-section-container {
+        flex-direction: column;
+        padding: 48px 24px;
+        gap: 0;
+    }
+
+    .contact-header {
+        padding-top: 0;
+    }
+
+    .contact-header h2 {
+        font-size: 28px;
+    }
+
+    .contact-header p {
+        font-size: 14px;
+    }
+
+    .contact-form {
+        padding: 32px 0 0;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    /* FOOTER */
+    .footer {
+        padding: 48px 24px 32px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px 24px;
+    }
+
+    .footer-col h4 {
+        font-size: 16px;
+        margin-bottom: 16px;
+    }
+}
+
+/* =====================
+   RESPONSIVE – SMALL MOBILE (≤480px)
+===================== */
+@media (max-width: 480px) {
+    .hero_content h1 {
+        font-size: 32px;
+    }
+
+    .hero_content p {
+        font-size: 15px;
+    }
+
+    .features__title,
+    .Technology__title,
+    .mscontent h2,
+    .smcontent h2,
+    .contact-header h2 {
+        font-size: 24px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .Tecnology_symbols {
+        gap: 36px;
+    }
+
+    .card {
+        min-width: 240px;
+    }
+}
